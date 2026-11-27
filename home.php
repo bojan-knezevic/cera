@@ -6,9 +6,9 @@ use App\Base;
 
 
 $html = new Base(
-    "cerabydanielle - Home", 
+    "Cera - Home", 
     "",
-    "Home page of cerabydanielle, Scented Candle Shop Website", 
+    "Home page of Cera, Scented Candle Shop Website", 
     "Scented Candles, Candle Shop, Small Business",
 ); 
 
@@ -19,7 +19,7 @@ $html->renderHeader();
 ?>
     <main>
         <section class="hero">
-            <h1>cerabydanielle</h1>
+            <img src="assets/images/logo.png" alt="Cera logo">
             <p>Begin your exploration now and uncover the sights you've been dreaming of!</p>
             <a href="#" class="btn-primary">Discover Trends</a>
         </section>

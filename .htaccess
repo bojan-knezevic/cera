@@ -1,0 +1,29 @@
+RewriteEngine On
+
+# Rewrite rule for directories index
+RewriteRule ^(.*)/$ /index [L]
+
+# Rewrite rule for clean URLs
+RewriteCond %{SCRIPT_FILENAME} !-d
+RewriteRule ^([^.]+)$ $1.php [NC,L]
+
+# Deny access to hidden files and directories
+RewriteCond %{SCRIPT_FILENAME} -d [OR]
+RewriteCond %{SCRIPT_FILENAME} -f
+RewriteRule "(^|/)\." - [F]
+
+# Set default index file
+DirectoryIndex home.php
+
+# Disable directory listing
+Options -Indexes
+
+# Force https
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+<IfModule mod_headers.c>
+
+    Header always set Content-Security-Policy "upgrade-insecure-requests;"
+
+</IfModule>

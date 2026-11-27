@@ -17,7 +17,7 @@ class Base
     /**
     * @return void
      */
-    function renderHtmlStart(): void
+    public function renderHtmlStart(): void
     {
         $result = <<<HTML
         <!DOCTYPE html>
@@ -29,7 +29,7 @@ class Base
     }
 
 
-    function renderMetas(): void
+    public function renderMetas(): void
     {
         $result = <<<METAS
         <meta charset="utf-8">
@@ -44,7 +44,7 @@ METAS;
     /**
     * @return void
      */
-    function renderLinks(): void
+    public function renderLinks(): void
     {
         $result = <<<LINKS
 
@@ -67,13 +67,16 @@ METAS;
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.4/css/boxicons.min.css" integrity="sha512-cn16Qw8mzTBKpu08X0fwhTSv02kK/FojjNLz0bwp2xJ4H+yalwzXKFw/5cLzuBZCxGWIA+95X4skzvo8STNtSg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.4/swiper-bundle.min.css" integrity="sha512-1CRCT9P70z3SktzqL7P8o8YvlmT1nXwFeXLBuVBa4mzQJ4fsvpmsObWooerRi4WzQT8QFrBVz/36mt/XGPYVzw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
+        <!-- Bootstrap JS -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/js/bootstrap.min.js" integrity="sha512-e4zOZ7FnTZI7kJRWkYI2JKl3+U1FbaFBGa6dOOO6uzKg78sRp48AqLVMpOPjezjoSn4M8RsrbBAvQclR3x7riA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        
         <!-- Leaflet JS -->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
         
         <!-- Theme Flashing Fix -->
         <script>
             (function() {
-                const savedTheme = localStorage.getItem('ceraby_theme') || 'dark';
+                const savedTheme = localStorage.getItem('cera_theme') || 'dark';
                 document.documentElement.setAttribute('data-theme', savedTheme);
             })();
         </script>
@@ -87,33 +90,40 @@ LINKS;
     /**
     * @return void
      */
-    function renderHeader(): void
+    public function renderHeader(string $activePage = 'home'): void
     {
-        
+        $homeActive = $activePage === 'home' ? 'active' : '';
+        $searchActive = $activePage === 'search' ? 'active' : '';
+        $aboutActive = $activePage === 'about' ? 'active' : '';
+        $contactActive = $activePage === 'contact' ? 'active' : '';
+        $signupActive = $activePage === 'login'? 'active' :'';
+        $loginActive = $activePage === 'login'? 'active' :'';
+
         $text = <<<NAVBAR
         <body>
-
-    <header>
-        <a href="#" class="logo-container">
-            <div class="logo-image-container">
-                <img src="{$this->pathAdjustment}assets/images/icon.jpg" alt="cerabydanielle logo">
+            <header class="site-header">
+            <div class="header-left">
+                <a href="#" class="logo-container">
+                    <div class="logo-image-container">
+                        <img src="{$this->pathAdjustment}assets/images/icon.jpg" alt="ceradanielle logo">
+                    </div>
+                </a>
             </div>
-        </a>
-        <nav>
-            <a href="#" class="active">Home</a>
-            <a href="#">Search</a>
-            <a href="#">About</a>
-            <a href="#">Contact</a>
-        </nav>
-        <div class="nav-actions">
-            <button class="theme-toggle" id="themeToggleBtn" title="Switch Theme">
-                <i class="bi bi-moon-fill" id="themeIcon"></i>
-            </button>
-            <a href="#" class="btn-outline">Sign up</a>
-            <a href="#" class="btn-solid">Log in</a>
-        </div>
-    </header>
-NAVBAR;
+            <nav class="header-center">
+                <a href="{$this->pathAdjustment}home" class="{$homeActive}">Home</a>
+                <a href="{$this->pathAdjustment}search" class="{$searchActive}">Search</a>
+                <a href="{$this->pathAdjustment}about" class="{$aboutActive}">About</a>
+                <a href="{$this->pathAdjustment}contact" class="{$contactActive}">Contact</a>
+            </nav>
+            <div class="header-right">
+                <button class="theme-toggle" id="themeToggleBtn" title="Switch Theme">
+                    <i class="bi bi-moon-fill" id="themeIcon"></i>
+                </button>
+                <a href="{$this->pathAdjustment}auth/signup" class="btn-outline">Sign up</a>
+                <a href="{$this->pathAdjustment}auth/login" class="btn-solid">Log in</a>
+            </div>
+        </header>
+        NAVBAR;
         echo $text;
     }
 
@@ -128,12 +138,12 @@ NAVBAR;
                     <div class="footer-col">
                         <div class="logo-container" style="margin-bottom: 1rem;">
                             <div class="logo-badge">CERA</div>
-                            <span class="logo-text">cerabydanielle</span>
+                            <span class="logo-text">ceradanielle</span>
                         </div>
                         <p>Who needs a travel agency when you can do it yourself! Dive in, explore fascinating sights, and design your own unique tours hassle-free, all in one place.</p>
                         <div class="social-icons">
                             <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
-                            <a href="https://www.instagram.com/cerabydanielle/" target="_blank" class="social-icon"><i class="bi bi-instagram"></i></a>
+                            <a href="https://www.instagram.com/ceradanielle/" target="_blank" class="social-icon"><i class="bi bi-instagram"></i></a>
                             <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
                             <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
                         </div>
@@ -141,15 +151,15 @@ NAVBAR;
                     <div class="footer-col">
                         <h3>Information</h3>
                         <p>Need to reach us? Drop us a line at our contact info.</p>
-                        <p><strong>Email:</strong>cerabydanielle@gmail.com</p>
-                        <p><strong>Contact:</strong> <a href="https://www.instagram.com/cerabydanielle/" target="_blank" class="insta-link">@cerabydanielle</a></p>
+                        <p><strong>Email:</strong>ceradanielle@gmail.com</p>
+                        <p><strong>Contact:</strong> <a href="https://www.instagram.com/ceradanielle/" target="_blank" class="insta-link">@ceradanielle</a></p>
                     </div>
                 </div>
                 <div class="footer-bottom">
                     <div class="scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
                         <i class="bi bi-arrow-up"></i>
                     </div>
-                    <p>&copy; Copyright cerabydanielle. All Rights Reserved.</p>
+                    <p>&copy; Copyright ceradanielle. All Rights Reserved.</p>
                 </div>
             </footer>
             <!-- End  Footer -->
@@ -160,7 +170,7 @@ NAVBAR;
     /**
     * @return void
      */
-    function renderHtmlEnd(): void
+    public function renderHtmlEnd(): void
     {
         $text = <<<FIN
         <!--div id="preloader"><img src="assets/images/preloader.gif" alt=""></div> Preloader - DO NOT CHANGE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
@@ -198,14 +208,14 @@ NAVBAR;
                             </div>
                         </div>
                     </div>
-SIDEOPTION;
-    echo $option;
-    }
- 
-    /**
-* @param string $href
-* @param string $text
-* @return void
+        SIDEOPTION;
+            echo $option;
+            }
+        
+            /**
+        * @param string $href
+        * @param string $text
+        * @return void
      */
     public function renderDashboardOption(string $href, string $text): void
     {
@@ -219,24 +229,25 @@ SIDEOPTION;
                                 </div>
                             </div>
                         </div>
-DASHBOARDOPTION;
+        DASHBOARDOPTION;
 
         echo $option;
     }
 
-    public function renderNotificationModal(string $text,) :void
+    public function renderNotificationModal(string $text) :void
     {
         $item = <<<SUCCESSMODAL
 <div class="modal fade" id="notificationModal" tabindex="-1" role="dialog" aria-labelledby="notification" aria-hidden="true" >
                     <div class="modal-dialog">
                         <div class="modal-content">
                             <div id="notification-body" class="modal-body text-center">
-                              {$text}
+                            {$text}
                             </div>
                         </div>
                     </div>
                 </div>
 SUCCESSMODAL;
-echo $item;
+        
+        echo $item;
     }
 }

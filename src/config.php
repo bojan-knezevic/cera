@@ -49,7 +49,8 @@ $GLOBALS['errorMessages'] = [
     'already-activated' => 'Account already activated',
     'account-banned' => 'Account you are trying to access is banned',
     'successfully-activated' => 'Account successfully activated',
-    'invalid-captcha' => 'Invalid captcha, please try again'
+    'invalid-captcha' => 'Invalid captcha, please try again', 
+    'already-registered' => 'An account is already registerd'
 ];
 
 $GLOBALS['countryList'] = [

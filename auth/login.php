@@ -1,10 +1,10 @@
 <?php
 
-use App\{Base, User};
+use App\{Account, Base};
 
 require_once("../vendor/autoload.php");
 
-$user = new User();
+$user = new Account();
 
 $html = new Base(
     "Cera - Login", 
@@ -15,10 +15,16 @@ $html = new Base(
 
 $html->renderHtmlStart();
 
-$user->loginCheck($html->pathAdjustment); 
+foreach ($_SESSION as $key => $value)
+    echo $key ."-". $value ." ";
 
-if(!empty($_SESSION["logged_in"])&& $_SESSION["logged_in"] === true) {
-    header("locatino:../admin/dashboard");
+if(!empty($_SESSION["admin"]) && $_SESSION["admin"] === true) {
+    header("location:../admin/dashboard");
+    exit();
+}
+
+if(!empty($_SESSION["logged_in"]) && $_SESSION["logged_in"] === true) {
+    header("location:../user/profile");
     exit();
 }
 
@@ -35,17 +41,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 
-    $email = filter_input(INPUT_POST, "email", FILTER_SANITIZE_EMAIL);
+    $email = strip_tags(filter_input(INPUT_POST, "email", FILTER_SANITIZE_EMAIL));
     $password = filter_input(INPUT_POST,"password", FILTER_UNSAFE_RAW);
 
-     if ($user->login($email, $password)) {
-         header("Location: " . $html->pathAdjustment . "index.php");
-        exit();
-    } else {
-        $_SESSION["error"] = "Invalid email or password.";
-        header("Location: login?e=invalid");
-        exit();
-    }
+     $user->login($email, $password);
 }
 
 $html->renderMetas();
@@ -58,10 +57,15 @@ if (!empty($_SESSION["error"])) {
     unset($_SESSION["error"]);
 }
 
+$error = $_GET['e'] ?? '';
+
+if (isset($error) && isset($GLOBALS["errorMessages"][$error]))
+    $html->renderNotificationModal($GLOBALS["errorMessages"][$error]);
+
 ?>
 
 <main class="auth-wrapper">
-    <div class="auth-card">
+    <div class="auth-card hero">
         <h1>Welcome Back</h1>
         <p class="auth-subtitle">Log in to your Cera account to manage orders and early drops.</p>
 
@@ -80,7 +84,7 @@ if (!empty($_SESSION["error"])) {
         </form>
 
         <p class="auth-footer-text">
-            Don't have an account? <a href="<?php echo $html->pathAdjustment; ?>signup" class="form-link">Sign up</a>
+            Don't have an account? <a href="signup" class="form-link">Sign up</a>
         </p>
     </div>
 </main>

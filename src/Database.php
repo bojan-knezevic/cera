@@ -46,7 +46,7 @@ class Database
      * @param string $password
      * @param string $address
      * @param string $phone
-     * @param int $admin
+     * @param string $key
      * @return void
      */
     public function addUser
@@ -57,12 +57,12 @@ class Database
         string $password,
         string $address, 
         string $phone,
-        int $admin = 0
+        string $key
     ): void
     {
         $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
         $stmt = $GLOBALS['pdo']->prepare("
-                                INSERT INTO users (first_name, last_name, email, address,  phone, password, admin) 
+                                INSERT INTO users (first_name, last_name, email, address,  phone, password, user_key) 
                                 VALUES (?, ?, ?, ?, ?, ?, ?)
                                 ");
         $stmt->execute([
@@ -72,8 +72,18 @@ class Database
             $address, 
             $phone,
             $hashedPassword,
-            $admin
+            $key
         ]);
+    }
+    public function getNumberOfUsers(): int
+    {
+        $stmt = $GLOBALS["pdo"] -> prepare("SELECT * FROM users"); 
+
+        $stmt->execute();
+
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        return count($result);
     }
 
     /**

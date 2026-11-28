@@ -41,7 +41,7 @@ $GLOBALS['errorMessages'] = [
     'dob' => 'Empty or invalid date of birth',
     'phone' => 'Empty or invalid phone number',
     'password-match' => 'Password and confirm password do not match',
-    'invalid-credentials' => 'Invalid username or password',
+    'invalid-credentials' => 'Invalid e-mail or password',
     'invalid-email' => 'Email you have entered is invalid or already in use',
     'timeout' => 'Please wait before making another request.',
     'username' => 'Empty or invalid username',
@@ -50,7 +50,10 @@ $GLOBALS['errorMessages'] = [
     'account-banned' => 'Account you are trying to access is banned',
     'successfully-activated' => 'Account successfully activated',
     'invalid-captcha' => 'Invalid captcha, please try again', 
-    'already-registered' => 'An account is already registerd'
+    'already-registered' => 'An account is already registerd', 
+    'activated' => 'Your account has been successfully activated',
+    'unable-to-activate' => 'We are unable to activate your account ',
+    'not-registered'=> ''
 ];
 
 $GLOBALS['countryList'] = [

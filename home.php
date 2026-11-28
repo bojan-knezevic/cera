@@ -2,7 +2,9 @@
 
 require_once 'vendor/autoload.php';
 
-use App\Base; 
+use App\{Base, Account}; 
+
+$acc = new Account();
 
 
 $html = new Base(
@@ -33,7 +35,7 @@ $html->renderHeader();
                     <div class="carousel-track" id="popularTrack">
                         <div class="collection-card">
                             <div class="collection-img">
-                                <img src="{$this->pathAdjustment}assets/images/candles/midnight-orchid.jpg" alt="Midnight Orchid Candle">
+                                <img src="assets/images/candles/midnight-orchid.jpg" alt="Midnight Orchid Candle">
                             </div>
                             <div class="collection-info">
                                 <h3>Midnight Orchid</h3>
@@ -43,7 +45,7 @@ $html->renderHeader();
                         </div>
                         <div class="collection-card">
                             <div class="collection-img">
-                                <img src="{$this->pathAdjustment}assets/images/candles/golden-amber.jpg" alt="Golden Amber Candle">
+                                <img src="assets/images/candles/golden-amber.jpg" alt="Golden Amber Candle">
                             </div>
                             <div class="collection-info">
                                 <h3>Golden Amber</h3>
@@ -53,7 +55,7 @@ $html->renderHeader();
                         </div>
                         <div class="collection-card">
                             <div class="collection-img">
-                                <img src="{$this->pathAdjustment}assets/images/candles/velvet-rose.jpg" alt="Velvet Rose Candle">
+                                <img src="assets/images/candles/velvet-rose.jpg" alt="Velvet Rose Candle">
                             </div>
                             <div class="collection-info">
                                 <h3>Velvet Rose</h3>
@@ -63,7 +65,7 @@ $html->renderHeader();
                         </div>
                         <div class="collection-card">
                             <div class="collection-img">
-                                <img src="{$this->pathAdjustment}assets/images/candles/spiced-chai.jpg" alt="Spiced Chai Candle">
+                                <img src="assets/images/candles/spiced-chai.jpg" alt="Spiced Chai Candle">
                             </div>
                             <div class="collection-info">
                                 <h3>Spiced Chai</h3>

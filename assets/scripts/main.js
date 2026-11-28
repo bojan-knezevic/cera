@@ -63,7 +63,9 @@
         $track.css('transform', `translateX(-${scrollPosition}px)`);
     };
 
-    function notificationModal(timeout = 2000) {
+
+    // Notification Modal
+    function notificationModal(timeout = 10000) {
         const modalEl = document.getElementById('notificationModal');
         if (!modalEl) return;
 
@@ -82,7 +84,44 @@
             console.warn('Modal is not loaded.');
         }
     }
-
-    // Optional: allow calling window.notificationModal(2000) from other scripts
     window.notificationModal = notificationModal;
+
+    const $sidebar = $("#adminSidebar");
+    const $toggleBtn = $("#toggleSidebarBtn");
+
+    // Collapse or expand the entire left sidebar
+    $toggleBtn.on("click", function () {
+        const isCollapsed = $sidebar.toggleClass("is-collapsed").hasClass("is-collapsed");
+        $(this).attr("aria-expanded", String(!isCollapsed));
+    });
+
+    // Expand or collapse individual sidebar sections
+    $("[data-group-toggle]").on("click", function () {
+        const $btn = $(this);
+        const targetId = $btn.attr("data-group-toggle");
+        const $sublist = $("#" + targetId);
+
+        if (!$sublist.length) {
+            return;
+        }
+
+        // If sidebar was collapsed to icon rail, expand it first
+        if ($sidebar.hasClass("is-collapsed")) {
+            $sidebar.removeClass("is-collapsed");
+            $toggleBtn.attr("aria-expanded", "true");
+            $sublist.stop(true, true).slideDown(180);
+            $btn.attr("aria-expanded", "true");
+            return;
+        }
+
+        const isCurrentlyExpanded = $btn.attr("aria-expanded") === "true";
+        $sublist.stop(true, true).slideToggle(180);
+        $btn.attr("aria-expanded", String(!isCurrentlyExpanded));
+    });
+
+    // Highlight active sidebar link on click
+    $(".nav-sublist a").on("click", function () {
+        $(".nav-sublist a").removeClass("is-active");
+        $(this).addClass("is-active");
+    });
 })();

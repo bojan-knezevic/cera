@@ -1,11 +1,10 @@
 <?php
 
-use App\{Base, User, Mailer};
+use App\{Account, Base, Mailer};
 
 require_once("../vendor/autoload.php");
 
-$user = new User();
-
+$user = new Account();
 
 $html = new Base(
     "Cera - Signup", 
@@ -14,20 +13,19 @@ $html = new Base(
     "Scented Candles, Candle Shop, Small Business"
 );
 
+$user->loginCheck($html->pathAdjustment);
+
+
 $html->renderHtmlStart();
 
 $html->renderMetas();
 $html->renderLinks();
 $html->renderHeader("Signup");
 
-$user->loginCheck($html->pathAdjustment);
-
-
 $error = $_GET['e'] ?? '';
 
-
-if ($error && isset($error))
-    $html->renderNotificationModal($error);
+if (isset($error) && isset($GLOBALS["errorMessages"][$error]))
+    $html->renderNotificationModal($GLOBALS["errorMessages"][$error]);
 
 if($_SERVER["REQUEST_METHOD"] == "POST") {
     $required = ["firstName", "lastName", "email", "password", "confirmPassword"];
@@ -57,21 +55,29 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if($user->checkUser($email)) {
         header("location:signup?e=already-registered");
-        exit;
+        exit();
     }
+
+    $key = generateActivationKey($email);
+
+    $user->addUser($firstName, $lastName, $email, $password, $address, $phone, $key);
+
 
     $mail = new Mailer();
 
     
+    if($mail->sendActivationEmail($email, $firstName, $lastName, generateActivationLink($email, $key)))
+        $html->renderNotificationModal("Activation e-mail sent successfully!");
 
-    $mail->sendWelcomeEmail($email, $firstName, $lastName);
+    /*if($mail->sendWelcomeEmail($email, $firstName, $lastName))
+        $html->renderNotificationModal("Account Successfully Registered!");*/
 
-    } 
+} 
 
 ?>
 
 <main class="auth-wrapper">
-    <div class="auth-card">
+    <div class="auth-card hero">
         <h1>Create Account</h1>
         <p class="auth-subtitle">Join Cera for early access to seasonal drops.</p>
 

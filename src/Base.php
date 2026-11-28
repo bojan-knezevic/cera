@@ -91,41 +91,55 @@ LINKS;
     * @return void
      */
     public function renderHeader(string $activePage = 'home'): void
-    {
-        $homeActive = $activePage === 'home' ? 'active' : '';
-        $searchActive = $activePage === 'search' ? 'active' : '';
-        $aboutActive = $activePage === 'about' ? 'active' : '';
-        $contactActive = $activePage === 'contact' ? 'active' : '';
-        $signupActive = $activePage === 'login'? 'active' :'';
-        $loginActive = $activePage === 'login'? 'active' :'';
+{
+    $active = static fn(string $page): string => $activePage === $page ? 'active' : '';
 
-        $text = <<<NAVBAR
-        <body>
-            <header class="site-header">
-            <div class="header-left">
-                <a href="#" class="logo-container">
-                    <div class="logo-image-container">
-                        <img src="{$this->pathAdjustment}assets/images/icon.jpg" alt="ceradanielle logo">
-                    </div>
-                </a>
-            </div>
-            <nav class="header-center">
-                <a href="{$this->pathAdjustment}home" class="{$homeActive}">Home</a>
-                <a href="{$this->pathAdjustment}search" class="{$searchActive}">Search</a>
-                <a href="{$this->pathAdjustment}about" class="{$aboutActive}">About</a>
-                <a href="{$this->pathAdjustment}contact" class="{$contactActive}">Contact</a>
-            </nav>
-            <div class="header-right">
-                <button class="theme-toggle" id="themeToggleBtn" title="Switch Theme">
-                    <i class="bi bi-moon-fill" id="themeIcon"></i>
-                </button>
-                <a href="{$this->pathAdjustment}auth/signup" class="btn-outline">Sign up</a>
-                <a href="{$this->pathAdjustment}auth/login" class="btn-solid">Log in</a>
-            </div>
-        </header>
-        NAVBAR;
-        echo $text;
+    $isLoggedIn = (!empty($_SESSION['logged_in']) && $_SESSION['logged_in'] === true);
+    $isAdmin = !empty($_SESSION['admin']) && $_SESSION['admin'] === true;
+
+    if ($isAdmin) {
+        $authHtml = <<<AUTH
+            <a href="{$this->pathAdjustment}admin/dashboard" class="btn-outline {$active('dashboard')}">Dashboard</a>
+            <a href="{$this->pathAdjustment}auth/logout" class="btn-solid {$active('logout')}">Log out</a>
+        AUTH;
+    } elseif ($isLoggedIn) {
+        $authHtml = <<<AUTH
+            <a href="{$this->pathAdjustment}profile" class="btn-outline {$active('profile')}">Profile</a>
+            <a href="{$this->pathAdjustment}auth/logout" class="btn-solid {$active('logout')}">Log out</a>
+        AUTH;
+    } else {
+        $authHtml = <<<AUTH
+            <a href="{$this->pathAdjustment}auth/signup" class="btn-outline {$active('signup')}">Sign up</a>
+            <a href="{$this->pathAdjustment}auth/login" class="btn-solid {$active('login')}">Log in</a>
+        AUTH;
     }
+
+    $text = <<<NAVBAR
+    <body>
+        <header class="site-header">
+        <div class="header-left">
+            <a href="{$this->pathAdjustment}home" class="logo-container">
+                <div class="logo-image-container">
+                    <img src="{$this->pathAdjustment}assets/images/icon.jpg" alt="ceradanielle logo">
+                </div>
+            </a>
+        </div>
+        <nav class="header-center">
+            <a href="{$this->pathAdjustment}home" class="{$active('home')}">Home</a>
+            <a href="{$this->pathAdjustment}search" class="{$active('search')}">Search</a>
+            <a href="{$this->pathAdjustment}about" class="{$active('about')}">About</a>
+            <a href="{$this->pathAdjustment}contact" class="{$active('contact')}">Contact</a>
+        </nav>
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggleBtn" title="Switch Theme">
+                <i class="bi bi-moon-fill" id="themeIcon"></i>
+            </button>
+            {$authHtml}
+        </div>
+    </header>
+    NAVBAR;
+    echo $text;
+}
 
     /**
     * @return void

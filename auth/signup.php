@@ -52,15 +52,12 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
     $confirmPassword = filter_input(INPUT_POST,"confirmPassword", FILTER_UNSAFE_RAW);
     $address = strip_tags(filter_input(INPUT_POST,"address", FILTER_UNSAFE_RAW));
     $phone = strip_tags(filter_input(INPUT_POST, "phone", FILTER_UNSAFE_RAW));
-
+echo $user->checkUser($email);
     if($user->checkUser($email)) {
-
+    
         // Remove expired unactivated account for this email before login or re-registration
             $cleanup = $GLOBALS['pdo']->prepare(
-            "DELETE FROM `users`
-            WHERE `email` = :email
-            AND `active` = 0
-            AND `created_at` < (NOW() - INTERVAL 24 HOUR)"
+            "DELETE FROM users WHERE email = :email AND active = 0 AND created_at < (NOW() - INTERVAL 24 HOUR)"
             );
             
             if(!($cleanup->execute(['email' => $email]))) {

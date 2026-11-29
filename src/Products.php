@@ -13,7 +13,7 @@ class Products extends Database {
      */
     public function getProducts(string $status = "") : Array {
 
-        $sql = !empty($status) ? "SELECT * FROM products WHERE status = " . $status : "SELECT * FROM Products";
+        $sql = !empty($status) ? "SELECT * FROM products WHERE status = " . $status : "SELECT * FROM products";
         $stmt = $GLOBALS['pdo']->prepare($sql);
 
         $stmt->execute();

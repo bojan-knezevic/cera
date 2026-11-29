@@ -30,10 +30,10 @@ class Database
      * @return bool 
      */
     public function checkUser(string $email): bool {
-        $stmt = $GLOBALS['pdo'] ->prepare("SELECT * FROM users WHERE email = ?");
+        $stmt = $GLOBALS['pdo'] ->prepare("SELECT id FROM users WHERE email = ?");
 
         $stmt ->execute([$email]);
-        $result = $stmt -> fetch();
+        $result = $stmt -> fetch(PDO::FETCH_ASSOC);
 
         return !empty($result);
     }

@@ -1,10 +1,6 @@
-name: 🚀 Deploy to cera.kesug.com
+on: push
 
-on:
-  workflow_dispatch: # Uncomment below to deploy on push instead
-  push:
-    branches:
-      - main
+name: 🚀 Deploy to cera.kesug.com
 
 jobs:
   deploy:

@@ -11,7 +11,7 @@ $html = new Base(
     "Cera - Home", 
     "",
     "Home page of Cera, Scented Candle Shop Website", 
-    "Scented Candles, Candle Shop, Small Business",
+    "Scented Candles, Candle Shop, Small Business, cerabydanielle, cerabydanielle candle, cerabydanielle serbia, cerabydanielle candles serbia",
 ); 
 
 $html->renderHtmlStart();

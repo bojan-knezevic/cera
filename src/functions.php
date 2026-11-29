@@ -6,5 +6,5 @@ function generateActivationKey(string $email): string
 
 function generateActivationLink(string $email, string $key): string
 {
-    return "localhost/cera/auth/activation?email=" . urlencode($email) . "&code=" . urlencode($key);
+    return "https://cera.kesug.com/auth/activation?email=" . urlencode($email) . "&code=" . urlencode($key);
 }

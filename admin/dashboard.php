@@ -1,6 +1,6 @@
 <?php
 
-use App\{Base, products, Orders, User};
+use App\{Base, Products, Orders, User};
 
 require_once("../vendor/autoload.php");
 

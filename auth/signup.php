@@ -61,7 +61,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
             WHERE `email` = :email
             AND `active` = 0
             AND `created_at` < (NOW() - INTERVAL 24 HOUR)"
-                );
+            );
             
             if(!($cleanup->execute(['email' => $email]))) {
                 header("location:signup?e=already-registered");

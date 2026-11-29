@@ -3,6 +3,7 @@ require_once 'Database.php';
 use App\Database;
 
 //Database Configuration
+/*
 const PARAMS = [
     "HOST" => 'localhost',
     "USER" => 'root',
@@ -10,15 +11,15 @@ const PARAMS = [
     "DB" => 'cera',
     "CHARSET" => 'utf8mb4'
 ];
-/*
+*/
 const PARAMS = [
-    "HOST" => 'localhost',
-    "USER" => 'four05found',
-    "PASSWORD" => 'BLUCgfyp7IP6Yak',
-    "DB" => '405found',
+    "HOST" => 'sql301.infinityfree.com',
+    "USER" => 'if0_43566619',
+    "PASSWORD" => 'PamelaVoliSvece',
+    "DB" => 'if0_43566619_cera',
     "CHARSET" => 'utf8mb4'
 ];
-*/
+
 $dsn = "mysql:host=" . PARAMS['HOST'] . ";dbname=" . PARAMS['DB'] . ";charset=" . PARAMS['CHARSET'];
 
 $pdoOptions = [

@@ -54,8 +54,19 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
     $phone = strip_tags(filter_input(INPUT_POST, "phone", FILTER_UNSAFE_RAW));
 
     if($user->checkUser($email)) {
-        header("location:signup?e=already-registered");
-        exit();
+
+        // Remove expired unactivated account for this email before login or re-registration
+            $cleanup = $GLOBALS['pdo']->prepare(
+            "DELETE FROM `users`
+            WHERE `email` = :email
+            AND `active` = 0
+            AND `created_at` < (NOW() - INTERVAL 24 HOUR)"
+                );
+            
+            if(!($cleanup->execute(['email' => $email]))) {
+                header("location:signup?e=already-registered");
+                exit();
+            }
     }
 
     $key = generateActivationKey($email);
